@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "e-Class 영상 도구 (삼육대용)",
+  "version": "1.4.0",
+  "minimum_chrome_version": "119",
+  "description": "삼육대 e-Class 강의 영상의 전체화면, 높이 맞춤, 배속과 단축키를 조절하는 비공식 확장 프로그램입니다.",
+  "permissions": ["storage"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "e-Class 영상 도구 (삼육대용)",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "host_permissions": [
+    "https://lms.suwings.syu.ac.kr/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lms.suwings.syu.ac.kr/*"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

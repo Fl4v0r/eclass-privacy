@@ -1,0 +1,258 @@
+.syu-eclass-fs-button {
+  align-items: center !important;
+  appearance: none !important;
+  background: rgba(16, 34, 47, 0.88) !important;
+  border: 1px solid rgba(220, 245, 243, 0.24) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+  box-sizing: border-box !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  display: flex !important;
+  height: 34px !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  min-height: 34px !important;
+  min-width: 34px !important;
+  padding: 6px !important;
+  position: fixed !important;
+  transition: background-color 120ms ease !important;
+  width: 34px !important;
+  z-index: 2147483647 !important;
+}
+
+.syu-eclass-fs-button:hover,
+.syu-eclass-fs-button:focus-visible {
+  background: #244958 !important;
+}
+
+.syu-eclass-fs-button:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 2px !important;
+}
+
+.syu-eclass-fs-button[hidden] {
+  display: none !important;
+}
+
+.syu-eclass-speed {
+  position: fixed;
+  width: 74px;
+  height: 34px;
+  z-index: 2147483647;
+  color: #fff;
+  font: 600 13px system-ui, sans-serif;
+}
+
+.syu-eclass-speed[hidden] {
+  display: none !important;
+}
+
+.syu-eclass-speed > summary.syu-eclass-fs-button {
+  position: relative !important;
+  width: 100% !important;
+  font: inherit !important;
+  font-variant-numeric: tabular-nums !important;
+  list-style: none !important;
+}
+
+.syu-eclass-speed > summary::-webkit-details-marker { display: none; }
+
+.syu-speed-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: calc(-1 * var(--syu-panel-shift, 0px));
+  box-sizing: border-box;
+  width: min(308px, calc(100vw - 20px));
+  max-height: var(--syu-panel-height, 65vh);
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid rgba(220, 245, 243, 0.24);
+  border-radius: 9px;
+  background: #10222f;
+  box-shadow: 0 3px 16px #0006;
+}
+
+.syu-speed-steps, .syu-speed-presets { display: grid; gap: 4px; }
+.syu-speed-steps {
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.syu-speed-steps > output {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font: 700 21px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.syu-speed-presets { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.syu-speed-panel button {
+  appearance: none;
+  min-width: 0;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #58717b;
+  border-radius: 7px;
+  background: #173442;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.syu-speed-steps button { font-size: 19px; }
+.syu-speed-panel button:hover:not(:disabled) { background: #244958; }
+.syu-speed-panel button:active:not(:disabled) { background: #2f6272; }
+.syu-speed-panel button[aria-pressed="true"] { border-color: #75eed2; color: #75eed2; }
+.syu-speed-panel button:disabled { opacity: .45; cursor: default; }
+.syu-speed-panel button:focus-visible { outline: 2px solid #75eed2; outline-offset: -2px; }
+
+@media (max-width: 290px) {
+  .syu-speed-presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.syu-eclass-fs-exit {
+  background: transparent !important;
+  border: 0 !important;
+  height: 76px !important;
+  inset: 0 0 auto !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  position: fixed !important;
+  width: 100% !important;
+  z-index: 2147483647 !important;
+}
+
+.syu-eclass-fs-exit > button {
+  all: initial !important;
+  background: #20343ded !important;
+  border-radius: 50% !important;
+  box-shadow: 0 3px 16px #0006 !important;
+  color: white !important;
+  cursor: pointer !important;
+  font: 32px/48px sans-serif !important;
+  height: 48px !important;
+  left: 50% !important;
+  pointer-events: auto !important;
+  position: absolute !important;
+  text-align: center !important;
+  top: 12px !important;
+  transform: translateX(-50%) !important;
+  width: 48px !important;
+}
+
+.syu-eclass-fs-exit > button:hover {
+  background: #335363 !important;
+}
+
+.syu-eclass-fs-exit > button:focus-visible {
+  outline: 2px solid #75eed2 !important;
+  outline-offset: 3px !important;
+}
+
+.syu-eclass-fs-button svg {
+  display: block !important;
+  fill: none !important;
+  height: 20px !important;
+  pointer-events: none !important;
+  stroke: currentColor !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  stroke-width: 2 !important;
+  width: 20px !important;
+}
+
+.syu-eclass-fs-button svg path:last-child {
+  stroke: #75eed2 !important;
+}
+
+.syu-eclass-fs-root {
+  overflow: hidden !important;
+}
+
+.syu-eclass-fs-ancestor {
+  clip: auto !important;
+  contain: none !important;
+  filter: none !important;
+  overflow: visible !important;
+  perspective: none !important;
+  transform: none !important;
+}
+
+.syu-eclass-fs-root.syu-eclass-fs-ancestor {
+  overflow: hidden !important;
+}
+
+/* The selected player's inner boxes sometimes retain their embedded dimensions. */
+.syu-eclass-fs-layer,
+video.syu-eclass-fs-media {
+  aspect-ratio: auto !important;
+  border: 0 !important;
+  box-sizing: border-box !important;
+  flex: 1 1 0px !important;
+  height: 100% !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  max-height: none !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  width: 100% !important;
+}
+
+.syu-eclass-fs-layer {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.syu-eclass-fs-layer.plyr__video-wrapper--fixed-ratio::before,
+.syu-eclass-fs-layer > .jw-aspect {
+  display: none !important;
+}
+
+video.syu-eclass-fs-media {
+  display: block !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+video.syu-eclass-fs-media.syu-eclass-fs-fill {
+  object-fit: cover !important;
+}
+
+.syu-eclass-fs-video-only > :not(.syu-eclass-fs-media, .syu-eclass-fs-exit, .syu-eclass-speed) {
+  display: none !important;
+}
+
+.syu-eclass-fs-target,
+.syu-eclass-fs-frame-target {
+  background: #000 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  height: 100vh !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  max-height: none !important;
+  max-width: none !important;
+  min-height: 100vh !important;
+  min-width: 100vw !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+  position: fixed !important;
+  width: 100vw !important;
+  z-index: 2147483646 !important;
+}
+
+.syu-eclass-fs-backdrop {
+  background: #000 !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  position: fixed !important;
+  z-index: 2147483645 !important;
+}

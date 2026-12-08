@@ -1,0 +1,22 @@
+:root { color-scheme: light; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; color: #173442; }
+* { box-sizing: border-box; }
+body { width: 352px; margin: 0; padding: 24px; background: #f7faf9; font-size: 13px; line-height: 1.6; }
+header { display: flex; align-items: center; gap: 12px; }
+h1 { font-size: 18px; line-height: 1.4; margin: 0; letter-spacing: -.5px; }
+header p { color: #60727c; font-size: 12px; margin: 2px 0 0; }
+.intro { margin: 20px 0; font-size: 12px; color: #455d68; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; font-size: 13px; font-weight: 700; }
+#key-help { color: #60727c; font-size: 12px; margin: 4px 0 12px; }
+.shortcut { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #dfe8e6; }
+input { width: 52px; height: 36px; border: 1px solid #c6d5d1; border-radius: 8px; background: white; text-align: center; color: #173442; font: 600 16px ui-monospace, monospace; cursor: pointer; caret-color: transparent; }
+button { border: 1px solid #c6d5d1; border-radius: 9px; padding: 8px 16px; background: white; color: #173442; font: inherit; font-weight: 600; cursor: pointer; }
+input:focus-visible, button:focus-visible { outline: 2px solid #007b68; outline-offset: 3px; }
+input[aria-invalid="true"] { border-color: #b52c35; }
+.actions { display: flex; gap: 8px; margin-top: 20px; }
+#save { flex: 1; background: #173c4a; color: white; border-color: #173c4a; }
+#save:hover { background: #23566a; }
+button:disabled { opacity: .6; cursor: wait; }
+#status { min-height: 20px; font-size: 12px; margin: 10px 0 0; color: #226a58; }
+#status.error { color: #b52c35; }
+footer { margin-top: 12px; padding-top: 14px; border-top: 1px solid #dfe8e6; color: #60727c; font-size: 11px; }

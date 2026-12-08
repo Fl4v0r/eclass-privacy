@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>e-Class 전체화면 설정</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="settings.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" width="40" height="40" alt="">
+    <div><h1>e-Class 전체화면</h1><p>삼육대 강의용 · 비공식 확장</p></div>
+  </header>
+  <p class="intro">영상 위 ↗ 버튼이나 단축키로 크게 보세요.<br>화면 맨 위로 마우스를 올리면 종료 ×가 나타납니다.</p>
+  <form id="settings">
+    <fieldset disabled>
+      <legend>단축키</legend>
+      <p id="key-help">입력칸 클릭 후 영문·숫자 키를 누르세요.</p>
+      <label class="shortcut"><span>전체화면 켜기 / 끄기</span><input id="fullscreen" aria-describedby="key-help" readonly autocomplete="off"></label>
+      <label class="shortcut"><span>높이 맞춤 전환</span><input id="fitHeight" aria-describedby="key-help" readonly autocomplete="off"></label>
+      <div class="actions"><button id="reset" type="button">기본값</button><button id="save" type="submit">저장</button></div>
+    </fieldset>
+    <p id="status" role="status" aria-live="polite">설정을 불러오는 중…</p>
+  </form>
+  <footer>강의 페이지에서 동작하며, 입력 중에는 단축키가 잠깐 쉬어요. Esc로도 종료할 수 있습니다.</footer>
+</body>
+</html>
