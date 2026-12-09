@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "e-Class 영상 도구 (삼육대용)",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "minimum_chrome_version": "119",
   "description": "삼육대 e-Class 강의 영상의 전체화면, 높이 맞춤, 배속과 단축키를 조절하는 비공식 확장 프로그램입니다.",
   "permissions": ["storage"],

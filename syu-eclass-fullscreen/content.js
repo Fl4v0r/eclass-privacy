@@ -126,14 +126,14 @@
       toggleFullscreen(video, event.shiftKey);
     });
 
-    const { speed, syncRate } = createSpeedMenu(video);
+    const { speed, syncRate, adjustRate } = createSpeedMenu(video);
     document.documentElement.append(button, speed);
 
     const resizeObserver = new ResizeObserver(queueButtonUpdate);
     resizeObserver.observe(video);
     video.addEventListener("resize", queueButtonUpdate);
 
-    videos.set(video, { button, arrow, speed, syncRate, resizeObserver });
+    videos.set(video, { button, arrow, speed, syncRate, adjustRate, resizeObserver });
     queueButtonUpdate();
   }
 
@@ -144,6 +144,7 @@
     const summary = document.createElement("summary");
     summary.className = "syu-eclass-fs-button";
     summary.setAttribute("aria-label", "강의 영상 배속");
+    summary.title = "배속 조절 · 키보드 − / +";
     const panel = document.createElement("div");
     panel.className = "syu-speed-panel";
     const steps = document.createElement("div");
@@ -158,27 +159,37 @@
     const format = rate => rate.toFixed(1) + "×";
     const current = () => Number.isFinite(video.playbackRate) ? video.playbackRate : 1;
 
-    function control(text, label, getTarget) {
+    function applyRate(tenths) {
+      if (!video.isConnected) return;
+      const target = Math.min(MAX_SPEED, Math.max(MIN_SPEED, tenths));
+      try {
+        if (video.playbackRate !== target / 10) video.playbackRate = target / 10;
+      } catch {
+        // The media source can reject a playback rate. Keep showing its actual value.
+      }
+      syncRate();
+    }
+
+    function adjustRate(step) {
+      const rate = current();
+      if ((step < 0 && rate <= MIN_SPEED / 10) || (step > 0 && rate >= MAX_SPEED / 10)) return;
+      applyRate(Math.round(rate * 10) + step);
+    }
+
+    function control(text, label, action) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = text;
       if (label) button.setAttribute("aria-label", label);
       button.addEventListener("click", event => {
-        if (!event.isTrusted || !video.isConnected) return;
-        const target = Math.min(MAX_SPEED, Math.max(MIN_SPEED, getTarget()));
-        try {
-          video.playbackRate = target / 10;
-        } catch {
-          // The media source can reject a playback rate. Keep showing its actual value.
-        }
-        syncRate();
+        if (event.isTrusted) action();
       });
       return button;
     }
 
-    const decrease = control("−", "배속 낮추기", () => Math.round(current() * 10) - 1);
-    const increase = control("+", "배속 높이기", () => Math.round(current() * 10) + 1);
-    const choices = SPEED_PRESETS.map(rate => [rate, control(format(rate / 10), null, () => rate)]);
+    const decrease = control("−", "배속 낮추기", () => adjustRate(-1));
+    const increase = control("+", "배속 높이기", () => adjustRate(1));
+    const choices = SPEED_PRESETS.map(rate => [rate, control(format(rate / 10), null, () => applyRate(rate))]);
     steps.append(decrease, value, increase);
     presets.append(...choices.map(([, button]) => button));
     panel.append(steps, presets);
@@ -199,7 +210,7 @@
 
     video.addEventListener("ratechange", syncRate);
     syncRate();
-    return { speed, syncRate };
+    return { speed, syncRate, adjustRate };
   }
 
   function setButtonIcon(button, arrow, expanded) {
@@ -618,6 +629,9 @@
         case "FIT":
           toggleHeightFit();
           break;
+        case "SPEED_STEP":
+          if (event.data.step === -1 || event.data.step === 1) stepPlaybackSpeed(event.data.step);
+          break;
       }
       return;
     }
@@ -662,6 +676,20 @@
     }
   }
 
+  function stepPlaybackSpeed(step, focusedMenu) {
+    const focusedVideo = focusedMenu && [...videos].find(([, entry]) => entry.speed === focusedMenu)?.[0];
+    const candidate = focusedVideo || presentation?.video || expandedChildFrame || bestCandidate();
+    if (candidate instanceof HTMLVideoElement) {
+      const entry = videos.get(candidate);
+      if (!entry || !candidate.isConnected) return false;
+      entry.adjustRate(step);
+      return true;
+    }
+    if (!candidate?.contentWindow) return false;
+    candidate.contentWindow.postMessage({ channel: MESSAGE_CHANNEL, type: "SPEED_STEP", step }, LMS_ORIGIN);
+    return true;
+  }
+
   function onKeyDown(event) {
     const speed = event.target instanceof Element && event.target.closest(".syu-eclass-speed");
     if (speed && event.key === "Escape" && speed.open && !document.fullscreenElement && !localCssTarget) {
@@ -677,9 +705,16 @@
       exitExpandedView();
       return;
     }
-    if (event.repeat || event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.repeat || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.composedPath().some(element => element instanceof Element &&
         (element.matches('input, textarea, select, [role="textbox"], [role="combobox"]') || element.isContentEditable))) return;
+    const step = event.key === "+" ? 1 : event.key === "-" || event.key === "−" ? -1 : 0;
+    if (step && event.isTrusted && stepPlaybackSpeed(step, speed)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    if (event.shiftKey) return;
     const fullscreen = document.fullscreenElement || localCssTarget || expandedChildFrame;
     if (event.code === shortcuts.fullscreen) {
       const candidate = bestCandidate();
