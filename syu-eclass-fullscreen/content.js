@@ -705,16 +705,20 @@
       exitExpandedView();
       return;
     }
-    if (event.repeat || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.composedPath().some(element => element instanceof Element &&
         (element.matches('input, textarea, select, [role="textbox"], [role="combobox"]') || element.isContentEditable))) return;
-    const step = event.key === "+" ? 1 : event.key === "-" || event.key === "−" ? -1 : 0;
+    // Some keyboard layouts and IMEs report a different key for the physical + key.
+    const increase = event.key === "+" || event.key === "＝" || event.key === "＋" ||
+      event.code === "NumpadAdd" || event.code === "Equal";
+    const decrease = event.key === "-" || event.key === "−" || event.code === "NumpadSubtract";
+    const step = increase ? 1 : decrease ? -1 : 0;
     if (step && event.isTrusted && stepPlaybackSpeed(step, speed)) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
     }
-    if (event.shiftKey) return;
+    if (event.shiftKey || event.isComposing) return;
     const fullscreen = document.fullscreenElement || localCssTarget || expandedChildFrame;
     if (event.code === shortcuts.fullscreen) {
       const candidate = bestCandidate();
