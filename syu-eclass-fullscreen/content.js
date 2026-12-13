@@ -132,6 +132,8 @@
     const resizeObserver = new ResizeObserver(queueButtonUpdate);
     resizeObserver.observe(video);
     video.addEventListener("resize", queueButtonUpdate);
+    video.addEventListener("loadedmetadata", watchCaptions);
+    watchCaptions({ currentTarget: video });
 
     videos.set(video, { button, arrow, speed, syncRate, adjustRate, resizeObserver });
     queueButtonUpdate();
@@ -144,7 +146,6 @@
     const summary = document.createElement("summary");
     summary.className = "syu-eclass-fs-button";
     summary.setAttribute("aria-label", "강의 영상 배속");
-    summary.title = "배속 조절 · 키보드 − / +";
     const panel = document.createElement("div");
     panel.className = "syu-speed-panel";
     const steps = document.createElement("div");
@@ -230,6 +231,7 @@
       if (!video.isConnected) {
         entry.resizeObserver.disconnect();
         video.removeEventListener("resize", queueButtonUpdate);
+        video.removeEventListener("loadedmetadata", watchCaptions);
         video.removeEventListener("ratechange", entry.syncRate);
         entry.button.remove();
         entry.speed.remove();
@@ -291,6 +293,10 @@
       const ownNativeFullscreen = Boolean(nativeFullscreen && presentation?.video === video &&
         nativeFullscreen === presentation.target);
       entry.speed.hidden = entry.button.hidden && !ownNativeFullscreen;
+      const speedHint = "배속 조절 · 키보드 " + settingsApi.label(shortcuts.speedDown) +
+        " / " + settingsApi.label(shortcuts.speedUp);
+      const summary = entry.speed.firstElementChild;
+      if (summary.title !== speedHint) summary.title = speedHint;
       const menuHost = ownNativeFullscreen ? nativeFullscreen : document.documentElement;
       if (entry.speed.hidden || entry.speed.parentElement !== menuHost) entry.speed.open = false;
       if (entry.speed.parentElement !== menuHost) menuHost.append(entry.speed);
@@ -632,6 +638,9 @@
         case "SPEED_STEP":
           if (event.data.step === -1 || event.data.step === 1) stepPlaybackSpeed(event.data.step);
           break;
+        case "CAPTION_TOGGLE":
+          toggleCaptions();
+          break;
       }
       return;
     }
@@ -676,9 +685,27 @@
     }
   }
 
-  function stepPlaybackSpeed(step, focusedMenu) {
+  function activeMediaCandidate(focusedMenu) {
     const focusedVideo = focusedMenu && [...videos].find(([, entry]) => entry.speed === focusedMenu)?.[0];
-    const candidate = focusedVideo || presentation?.video || expandedChildFrame || bestCandidate();
+    return focusedVideo || presentation?.video || expandedChildFrame || bestCandidate();
+  }
+
+  function watchCaptions({ currentTarget: video }) {
+    video.dispatchEvent(new Event("syu-eclass-caption-watch"));
+  }
+
+  function toggleCaptions(focusedMenu) {
+    const candidate = activeMediaCandidate(focusedMenu);
+    if (candidate instanceof HTMLVideoElement) {
+      return !candidate.dispatchEvent(new Event("syu-eclass-caption-toggle", { cancelable: true }));
+    }
+    if (!candidate?.contentWindow) return false;
+    candidate.contentWindow.postMessage({ channel: MESSAGE_CHANNEL, type: "CAPTION_TOGGLE" }, LMS_ORIGIN);
+    return true;
+  }
+
+  function stepPlaybackSpeed(step, focusedMenu) {
+    const candidate = activeMediaCandidate(focusedMenu);
     if (candidate instanceof HTMLVideoElement) {
       const entry = videos.get(candidate);
       if (!entry || !candidate.isConnected) return false;
@@ -705,29 +732,30 @@
       exitExpandedView();
       return;
     }
-    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.composedPath().some(element => element instanceof Element &&
         (element.matches('input, textarea, select, [role="textbox"], [role="combobox"]') || element.isContentEditable))) return;
-    // Some keyboard layouts and IMEs report a different key for the physical + key.
-    const increase = event.key === "+" || event.key === "＝" || event.key === "＋" ||
-      event.code === "NumpadAdd" || event.code === "Equal";
-    const decrease = event.key === "-" || event.key === "−" || event.code === "NumpadSubtract";
-    const step = increase ? 1 : decrease ? -1 : 0;
+    const key = settingsApi.keyFromEvent(event);
+    if (!key) return;
+    const step = key === shortcuts.speedUp ? 1 : key === shortcuts.speedDown ? -1 : 0;
     if (step && event.isTrusted && stepPlaybackSpeed(step, speed)) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
     }
-    if (event.shiftKey || event.isComposing) return;
+    if (key === shortcuts.captions && event.isTrusted && toggleCaptions(speed)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
     const fullscreen = document.fullscreenElement || localCssTarget || expandedChildFrame;
-    if (event.code === shortcuts.fullscreen) {
+    if (key === shortcuts.fullscreen) {
       const candidate = bestCandidate();
       if (!fullscreen && !candidate) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       if (fullscreen) exitExpandedView();
       else enterCandidate(candidate);
-    } else if (event.code === shortcuts.fitHeight && (presentation || fullscreen)) {
+    } else if (key === shortcuts.fitHeight && (presentation || fullscreen)) {
       event.preventDefault();
       event.stopImmediatePropagation();
       toggleHeightFit();

@@ -4,7 +4,7 @@
   const form = document.querySelector("#settings");
   const fieldset = document.querySelector("fieldset");
   const status = document.querySelector("#status");
-  const inputs = ["fullscreen", "fitHeight"].map(id => document.getElementById(id));
+  const inputs = Object.keys(settings.defaults).map(id => document.getElementById(id));
   let draft = { ...settings.defaults };
 
   function render() {
@@ -23,20 +23,23 @@
     input.addEventListener("keydown", event => {
       if (event.key === "Tab" || event.key === "Escape") return;
       event.preventDefault();
-      if (!settings.isKey(event.code) || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) {
-        announce("영문 A–Z 또는 숫자 0–9 한 개를 눌러주세요.", true);
+      if (event.key === "Shift") return;
+      const code = settings.keyFromEvent(event);
+      if (!code) {
+        announce("영문·숫자 또는 −/+ 키를 눌러주세요.", true);
         return;
       }
-      draft[input.id] = event.code;
+      draft[input.id] = code;
       render();
       announce("저장을 누르면 열려 있는 강의에도 적용됩니다.");
     });
   }
 
   async function save() {
-    if (draft.fullscreen === draft.fitHeight) {
-      for (const input of inputs) input.setAttribute("aria-invalid", "true");
-      announce("두 기능에 서로 다른 키를 지정해주세요.", true);
+    const conflicts = inputs.filter(input => inputs.some(other => other !== input && draft[other.id] === draft[input.id]));
+    if (conflicts.length) {
+      for (const input of conflicts) input.setAttribute("aria-invalid", "true");
+      announce("각 기능에 서로 다른 키를 지정해주세요.", true);
       return;
     }
     fieldset.disabled = true;
