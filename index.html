@@ -1,19 +1,210 @@
 <!doctype html>
 <html lang="ko">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>e-Class 영상 도구 (삼육대용) 개인정보 처리방침</title>
-<main>
-  <h1>e-Class 영상 도구 (삼육대용) 개인정보 처리방침</h1>
-  <p>이 비공식 Chrome 확장 프로그램은 삼육대 e-Class 강의 영상의 화면, 배속과 단축키를 조절합니다.</p>
-  <h2>기기 내 처리</h2>
-  <p>확장은 최상위 탭의 URL을 일시적으로 사용해 삼육대 e-Class 탭인지 판단합니다. 탭 URL이나 시청 이력은 저장하지 않습니다. 영상 요소와 재생 속도는 화면 조절과 배속 표시를 위해 기기에서 처리합니다. 확장은 계정 정보, 학번, 출석 기록을 수집하지 않습니다.</p>
-  <p>사용자 지정 단축키는 Chrome의 확장 로컬 저장소에 저장됩니다. 확장이 접근하는 사이트는 lms.suwings.syu.ac.kr입니다. 외부 서버에서 제공되는 미디어 파일은 강의 플레이어가 불러옵니다.</p>
-  <h2>외부 전송 및 공유</h2>
-  <p>확장은 사용자 데이터를 외부 서버로 전송하거나 제3자에게 제공·판매하지 않습니다. 광고나 분석 도구를 포함하지 않습니다. 이 방침은 확장 프로그램에 적용되며, e-Class와 영상 제공 사이트의 개인정보 처리에는 각 서비스의 방침이 적용됩니다.</p>
-  <h2>설정 삭제</h2>
-  <p>팝업의 기본값 기능으로 단축키를 초기화할 수 있습니다. 확장 프로그램을 제거하면 Chrome이 확장의 로컬 설정과 권한을 제거합니다.</p>
-  <h2>문의</h2>
-  <p>배포자 연락처: jinu5842@naver.com</p>
-</main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="삼육대용 비공식 e-Class 영상 도구의 개인정보 처리방침입니다.">
+  <link rel="icon" href="syu-eclass-fullscreen/icons/icon-32.png">
+  <title>개인정보 처리방침 · e-Class 영상 도구</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fff;
+      --surface: #f5f7fa;
+      --ink: #172233;
+      --muted: #526074;
+      --line: #dce3ec;
+      --accent: #174fa5;
+      --button: #164eaa;
+      --button-ink: #fff;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131922;
+        --surface: #1c2430;
+        --ink: #eff3f9;
+        --muted: #b6c2d2;
+        --line: #364355;
+        --accent: #a9cbff;
+        --button: #a9cbff;
+        --button-ink: #12253f;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.75; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    h1, h2, p, ol, ul { margin-top: 0; }
+    p { margin-bottom: .85rem; }
+    .wrap { width: min(100% - 2rem, 52rem); margin-inline: auto; }
+    .masthead, footer { border-block-end: 1px solid var(--line); }
+    .masthead .wrap, footer .wrap { padding-block: 1rem; }
+    .brand, .links, .languages { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    .brand { font-weight: 700; line-height: 1.35; }
+    .brand img { flex: none; }
+    .brand span { overflow-wrap: anywhere; }
+    main { padding-block: clamp(1.9rem, 6vw, 4rem); }
+    .languages { margin-bottom: clamp(1.5rem, 4vw, 2.25rem); }
+    .languages a, .links a {
+      border: 1px solid var(--line); border-radius: .5rem; padding: .35rem .75rem;
+      font-size: .875rem; font-weight: 650; text-decoration: none;
+    }
+    .languages a[aria-current], .links .primary {
+      background: var(--button); border-color: var(--button); color: var(--button-ink);
+    }
+    .languages a:hover, .links a:hover { text-decoration: underline; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -.035em; margin-bottom: .75rem; }
+    .lede { max-width: 43rem; color: var(--muted); font-size: 1.05rem; }
+    .summary {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem;
+      list-style: none; padding: 0; margin-block: 1.6rem 1.75rem;
+    }
+    .summary li { border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); padding: .85rem; }
+    .summary strong { display: block; line-height: 1.35; margin-bottom: .3rem; }
+    .summary span, footer { color: var(--muted); font-size: .9rem; }
+    .contents { margin-bottom: 1.6rem; }
+    .contents h2 { font-size: .9rem; margin-bottom: .25rem; }
+    .contents ol { display: flex; flex-wrap: wrap; gap: .25rem 1.7rem; padding-inline-start: 1.5rem; font-size: .9rem; }
+    .policy-section { padding-block: 1.2rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+    .policy-section h2 { font-size: 1.18rem; line-height: 1.4; margin-bottom: .6rem; }
+    .policy-section p:last-child { margin-bottom: 0; }
+    .policy-section code { overflow-wrap: anywhere; font-size: .88em; }
+    .section-number { color: var(--accent); margin-inline-end: .45em; font-variant-numeric: tabular-nums; }
+    .links { margin-top: .6rem; }
+    footer { border-block: 1px solid var(--line) 0; }
+    footer p { margin: 0; }
+    @media (max-width: 38rem) {
+      .summary { grid-template-columns: 1fr; gap: .5rem; }
+      .contents ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.4rem; }
+    }
+    @media (max-width: 24rem) { .contents ol { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap brand">
+      <img src="syu-eclass-fullscreen/icons/icon-48.png" width="36" height="36" alt="">
+      <span data-language="ko">e-Class 영상 도구 (삼육대용)</span>
+      <span data-language="en" lang="en" hidden>e-Class Video Tools for SYU</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="languages" aria-label="문서 언어 / Document language">
+      <a href="#ko" lang="ko" data-switch="ko" aria-current="true">한국어</a>
+      <a href="#en" lang="en" data-switch="en">English</a>
+    </nav>
+
+    <article id="ko" lang="ko" data-language="ko" aria-labelledby="title-ko">
+      <h1 id="title-ko">개인정보 처리방침</h1>
+      <p class="lede">이 비공식 Chrome 확장 프로그램은 삼육대 e-Class 강의 영상의 화면, 배속과 단축키를 조절합니다.</p>
+      <ul class="summary" aria-label="개인정보 보호 요약">
+        <li><strong>개인정보 수집 없음</strong><span>계정 정보, 학번, 출석 기록을 수집하지 않습니다.</span></li>
+        <li><strong>외부 서버 전송 없음</strong><span>확장이 처리하는 사용자 데이터는 기기 안에 머뭅니다.</span></li>
+        <li><strong>광고·분석 도구 없음</strong><span>확장에 광고나 분석 도구를 포함하지 않습니다.</span></li>
+      </ul>
+      <nav class="contents" aria-labelledby="contents-ko">
+        <h2 id="contents-ko">목차</h2>
+        <ol>
+          <li><a href="#ko-local">기기 내 처리</a></li>
+          <li><a href="#ko-sharing">외부 전송 및 공유</a></li>
+          <li><a href="#ko-delete">설정 삭제</a></li>
+          <li><a href="#ko-contact">문의</a></li>
+        </ol>
+      </nav>
+      <section class="policy-section" id="ko-local" aria-labelledby="local-ko">
+        <h2 id="local-ko"><span class="section-number">01</span>기기 내 처리</h2>
+        <p>확장은 최상위 탭의 URL을 일시적으로 사용해 삼육대 e-Class 탭인지 판단합니다. 탭 URL이나 시청 이력은 저장하지 않습니다. 영상 요소와 재생 속도는 화면 조절과 배속 표시를 위해 기기에서 처리합니다. 확장은 계정 정보, 학번, 출석 기록을 수집하지 않습니다.</p>
+        <p>사용자 지정 단축키는 Chrome의 확장 로컬 저장소에 저장됩니다. 확장이 접근하는 사이트는 <code>lms.suwings.syu.ac.kr</code>입니다. 외부 서버에서 제공되는 미디어 파일은 강의 플레이어가 불러옵니다.</p>
+      </section>
+      <section class="policy-section" id="ko-sharing" aria-labelledby="sharing-ko">
+        <h2 id="sharing-ko"><span class="section-number">02</span>외부 전송 및 공유</h2>
+        <p>확장은 사용자 데이터를 외부 서버로 전송하거나 제3자에게 제공·판매하지 않습니다. 광고나 분석 도구를 포함하지 않습니다. 이 방침은 확장 프로그램에 적용되며, e-Class와 영상 제공 사이트의 개인정보 처리에는 각 서비스의 방침이 적용됩니다.</p>
+      </section>
+      <section class="policy-section" id="ko-delete" aria-labelledby="delete-ko">
+        <h2 id="delete-ko"><span class="section-number">03</span>설정 삭제</h2>
+        <p>팝업의 기본값 기능으로 단축키를 초기화할 수 있습니다. 확장 프로그램을 제거하면 Chrome이 확장의 로컬 설정과 권한을 제거합니다.</p>
+      </section>
+      <section class="policy-section" id="ko-contact" aria-labelledby="contact-ko">
+        <h2 id="contact-ko"><span class="section-number">04</span>문의</h2>
+        <p>배포자 연락처: <a href="mailto:jinu5842@naver.com">jinu5842@naver.com</a></p>
+      </section>
+      <nav class="links" aria-label="프로젝트 링크">
+        <a class="primary" href="https://chromewebstore.google.com/detail/nllddommegopoefcbhcifjeblgcfhgnb">Chrome 웹 스토어에서 설치</a>
+        <a href="https://github.com/Fl4v0r/eclass-privacy">GitHub 저장소</a>
+      </nav>
+    </article>
+
+    <article id="en" lang="en" data-language="en" aria-labelledby="title-en" hidden>
+      <h1 id="title-en">Privacy Policy</h1>
+      <p class="lede">This unofficial Chrome extension adjusts the display, playback speed, and shortcuts for lecture videos on Sahmyook University’s e-Class.</p>
+      <ul class="summary" aria-label="Privacy summary">
+        <li><strong>No personal data collection</strong><span>We do not collect account information, student IDs, or attendance records.</span></li>
+        <li><strong>No external data transfers</strong><span>User data processed by the extension stays on your device.</span></li>
+        <li><strong>No ads or analytics</strong><span>The extension includes no advertising or analytics tools.</span></li>
+      </ul>
+      <nav class="contents" aria-labelledby="contents-en">
+        <h2 id="contents-en">On this page</h2>
+        <ol>
+          <li><a href="#en-local">On-device processing</a></li>
+          <li><a href="#en-sharing">Transfers and sharing</a></li>
+          <li><a href="#en-delete">Deleting settings</a></li>
+          <li><a href="#en-contact">Contact</a></li>
+        </ol>
+      </nav>
+      <section class="policy-section" id="en-local" aria-labelledby="local-en">
+        <h2 id="local-en"><span class="section-number">01</span>On-device processing</h2>
+        <p>The extension briefly uses the top-level tab URL to tell whether the tab belongs to Sahmyook University’s e-Class. It does not store tab URLs or viewing history. It processes the video element and playback speed on your device to adjust the display and show the current speed. It does not collect account information, student IDs, or attendance records.</p>
+        <p>Custom shortcuts are stored in Chrome’s local extension storage. The extension accesses <code>lms.suwings.syu.ac.kr</code>. The lecture player loads any media files served by external servers.</p>
+      </section>
+      <section class="policy-section" id="en-sharing" aria-labelledby="sharing-en">
+        <h2 id="sharing-en"><span class="section-number">02</span>Transfers and sharing</h2>
+        <p>The extension does not send user data to external servers or share or sell it to third parties. It includes no advertising or analytics tools. This policy applies to the extension. The e-Class platform and media providers handle data under their own policies.</p>
+      </section>
+      <section class="policy-section" id="en-delete" aria-labelledby="delete-en">
+        <h2 id="delete-en"><span class="section-number">03</span>Deleting settings</h2>
+        <p>Use the Defaults button in the popup to reset your keyboard shortcuts. When you uninstall the extension, Chrome removes its local settings and permissions.</p>
+      </section>
+      <section class="policy-section" id="en-contact" aria-labelledby="contact-en">
+        <h2 id="contact-en"><span class="section-number">04</span>Contact</h2>
+        <p>Publisher contact: <a href="mailto:jinu5842@naver.com">jinu5842@naver.com</a></p>
+      </section>
+      <nav class="links" aria-label="Project links">
+        <a class="primary" href="https://chromewebstore.google.com/detail/nllddommegopoefcbhcifjeblgcfhgnb">Install from the Chrome Web Store</a>
+        <a href="https://github.com/Fl4v0r/eclass-privacy">GitHub repository</a>
+      </nav>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p lang="ko" data-language="ko">Fl4v0r가 개인적으로 개발한 프로젝트입니다. 삼육대학교의 공식 서비스가 아닙니다.</p>
+      <p lang="en" data-language="en" hidden>Independently developed by Fl4v0r. It is not an official Sahmyook University service.</p>
+    </div>
+  </footer>
+  <script>
+    const content = document.querySelectorAll("[data-language]");
+    const switches = document.querySelectorAll("[data-switch]");
+
+    function syncLanguage() {
+      const lang = /^#en(?:-|$)/.test(location.hash) ? "en" : "ko";
+      document.documentElement.lang = lang;
+      document.title = lang === "en"
+        ? "Privacy Policy · e-Class Video Tools for SYU"
+        : "개인정보 처리방침 · e-Class 영상 도구";
+      for (const node of content) node.hidden = node.dataset.language !== lang;
+      for (const link of switches) {
+        if (link.dataset.switch === lang) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+      if (location.hash === "#ko" || location.hash === "#en") window.scrollTo(0, 0);
+      else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+
+    window.addEventListener("hashchange", syncLanguage);
+    syncLanguage();
+  </script>
+</body>
 </html>
